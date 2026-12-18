@@ -169,3 +169,100 @@ footer {
   border-bottom: 1px solid #e5e0d8;
   padding: 20px 25px;
 }
+
+/* Makes the <button> look like a normal underlined link */
+.read-more {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #6b4c35;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.read-more:hover {
+  color: #3d2817;        /* Darkens the brown text */
+  transform: translateX(4px); /* Nudges it slightly to the right */
+  opacity: 5;
+}
+
+/* Modal Pop-up Window */
+.modal {
+  margin: auto; /* Centers the dialog vertically and horizontally */
+  background-color: #fbfaf8;
+  color: #1f1f1f;
+  border: 1px solid #e6e2db;
+  border-radius: 4px;
+  max-width: 680px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2.5rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.modal::backdrop {
+  background: rgba(31, 31, 31, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.modal[open] {
+  animation: popIn 0.25s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #e6e2db;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #6e6a64;
+  cursor: pointer;
+  padding: 0 0 0 1rem;
+}
+
+.modal-close:hover {
+  color: #1f1f1f;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.entry-image {
+  width: 100%;
+  max-width: 420px;   /* Adjust smaller or larger (e.g., 300px, 500px) */
+  max-height: 350px;  /* Prevents tall/portrait photos from being huge */
+  height: auto;
+  object-fit: cover;  /* Keeps the photo's proportions from looking squished */
+  display: block;
+  border-radius: 4px;
+  margin: 0 auto 1.5rem auto; /* Centers it horizontally */
+}
+
+/*The origin of my work*/
+.heading-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.heading-link:hover {
+  color: #6b4c35; /* Matches your site's brown link color */
+  opacity: 0.85;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
