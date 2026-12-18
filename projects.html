@@ -28,26 +28,59 @@
             <h3>Written Stream of Consciousness</h3>
             <p>A collection of unfiltered thoughts, essays, fragments, and creative entries archived over time.</p>
 
-            <article>
-                <h4>Entry Title One</h4>
-                <p class="meta">December 2026 &middot; Essay</p>
-                <p>A short excerpt or summary of this piece, or the full written piece itself.</p>
-                <p><a href="#">Read entry &rarr;</a></p>
-            </article>
+            <article class="entry">
+  <h3 class="entry-title">Entry Title One</h3>
+  <p class="entry-meta">DECEMBER 2026 &middot; ESSAY</p>
+  <p class="entry-excerpt">A short excerpt or summary of this piece, or the full written piece itself.</p>
 
-            <article>
-                <h4>Entry Title Two</h4>
-                <p class="meta">November 2026 &middot; Fragment</p>
-                <p>A short excerpt or summary of this piece, or the full written piece itself.</p>
-                <p><a href="#">Read entry &rarr;</a></p>
-            </article>
+  <button class="read-more" onclick="openEntry(this)">Read entry &rarr;</button>
 
-            <article>
-                <h4>Entry Title Three</h4>
-                <p class="meta">October 2026 &middot; Note</p>
-                <p>A short excerpt or summary of this piece, or the full written piece itself.</p>
-                <p><a href="#">Read entry &rarr;</a></p>
-            </article>
+  <div class="entry-full-content" hidden>
+    <img src="images/where.png" alt="Short description of the image" class="entry-image">
+    <audio controls loop style="width: 100%; margin-bottom: 1.5rem;">
+  <source src="images/sayawsaakongkwarto.wav" type="audio/wav">
+</audio>
+
+    <p>Here is the rest of your full essay. It stays hidden until the reader clicks "Read entry", keeping your main feed clean and scannable.</p>
+    <p>You can add as many paragraphs, images, or embeds as you want inside this section.</p>
+  </div>
+</article>
+
+            <article class="entry">
+  <h3 class="entry-title">Entry Title Two</h3>
+  <p class="entry-meta">November 2026 &middot; Fragment</p>
+  <p class="entry-excerpt">A short excerpt or summary of this piece, or the full written piece itself.</p>
+
+  <button class="read-more" onclick="openEntry(this)">Read entry &rarr;</button>
+
+  <div class="entry-full-content" hidden>
+    <img src="images/where.png" alt="Short description of the image" class="entry-image">
+    <audio controls loop style="width: 100%; margin-bottom: 1.5rem;">
+  <source src="images/sayawsaakongkwarto.wav" type="audio/wav">
+</audio>
+
+    <p>Here is the rest of your full essay. It stays hidden until the reader clicks "Read entry", keeping your main feed clean and scannable.</p>
+    <p>You can add as many paragraphs, images, or embeds as you want inside this section.</p>
+  </div>
+</article>
+
+            <article class="entry">
+  <h3 class="entry-title">Entry Title Three</h3>
+  <p class="entry-meta">October 2026 &middot; Note</p>
+  <p class="entry-excerpt">A short excerpt or summary of this piece, or the full written piece itself.</p>
+
+  <button class="read-more" onclick="openEntry(this)">Read entry &rarr;</button>
+
+  <div class="entry-full-content" hidden>
+    <img src="images/where.png" alt="Short description of the image" class="entry-image">
+    <audio controls loop style="width: 100%; margin-bottom: 1.5rem;">
+  <source src="images/sayawsaakongkwarto.wav" type="audio/wav">
+</audio>
+
+    <p>Here is the rest of your full essay. It stays hidden until the reader clicks "Read entry", keeping your main feed clean and scannable.</p>
+    <p>You can add as many paragraphs, images, or embeds as you want inside this section.</p>
+  </div>
+</article>
         </section>
     </main>
 
@@ -55,5 +88,50 @@
         <p>&copy; 2026 The Written Archives</p>
     </footer>
 
+<dialog id="entry-modal" class="modal">
+  <div class="modal-header">
+    <div>
+      <h2 id="modal-title" class="entry-title"></h2>
+      <p id="modal-meta" class="entry-meta"></p>
+    </div>
+    <button class="modal-close" onclick="closeEntry()" aria-label="Close">&times;</button>
+  </div>
+  <div id="modal-body" class="modal-body"></div>
+</dialog>
+
+<script>
+  const modal = document.getElementById('entry-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalMeta = document.getElementById('modal-meta');
+  const modalBody = document.getElementById('modal-body');
+
+  function openEntry(button) {
+  const article = button.closest('.entry');
+  modalTitle.textContent = article.querySelector('.entry-title').textContent;
+  modalMeta.textContent = article.querySelector('.entry-meta').textContent;
+  modalBody.innerHTML = article.querySelector('.entry-full-content').innerHTML;
+  modal.showModal();
+
+  // Auto-play the audio inside the modal if one exists
+  const audio = modalBody.querySelector('audio');
+  if (audio) {
+    audio.volume = 0.5; // Optional: sets volume to 50% so it isn't too loud
+    audio.play().catch(() => {
+      // Silently ignore if a browser still blocks autoplay
+    });
+  }
+}
+
+  function closeEntry() {
+    modal.close();
+    modalBody.innerHTML = ''; // stops audio when closed
+  }
+
+  // Close when clicking outside the modal box
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeEntry();
+  });
+</script>
+  
 </body>
 </html>
