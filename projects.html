@@ -75,7 +75,7 @@
     <img src="images/where.png" alt="Short description of the image" class="entry-image">
     <iframe
   class="entry-video"
-  src="https://www.youtube.com/embed/HG_ZC9N_4NM?si=5vhNOHz_s63cW5QT&autoplay=1"
+  data-src="https://www.youtube.com/embed/HG_ZC9N_4NM?si=5vhNOHz_s63cW5QT&autoplay=1"
   title="YouTube video player"
   frameborder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -115,6 +115,11 @@
   modalTitle.textContent = article.querySelector('.entry-title').textContent;
   modalMeta.textContent = article.querySelector('.entry-meta').textContent;
   modalBody.innerHTML = article.querySelector('.entry-full-content').innerHTML;
+  // Activate the YouTube iframe only when the modal opens
+  const iframe = modalBody.querySelector('iframe[data-src]');
+  if (iframe) {
+    iframe.src = iframe.dataset.src;
+  }
   modal.showModal();
 
   // Auto-play the audio inside the modal if one exists
