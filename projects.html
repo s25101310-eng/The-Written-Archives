@@ -128,16 +128,6 @@
   }
   modal.showModal();
 
-  // Auto-play the audio inside the modal if one exists
-  const audio = modalBody.querySelector('audio');
-  if (audio) {
-    audio.volume = 0.5; // Optional: sets volume to 50% so it isn't too loud
-    audio.play().catch(() => {
-      // Silently ignore if a browser still blocks autoplay
-    });
-  }
-}
-
   function closeEntry() {
     modal.close();
     modalBody.innerHTML = ''; // stops audio when closed
