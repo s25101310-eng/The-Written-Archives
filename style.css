@@ -277,3 +277,14 @@ footer {
   display: block;
   margin: 0 auto 1.5rem auto; /* Centers it cleanly under the image */
 }
+
+/*LISTAHAN SA CORE VALUES*/
+.values-clean {
+  list-style: none;
+  padding-left: 0;
+}
+.values-clean li {
+  border-left: 2px solid #d4cfc7; /* subtle warm gray */
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
